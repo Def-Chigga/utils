@@ -1,0 +1,17 @@
+node_modules
+logs
+static
+dist
+build
+coverage
+public
+*.html
+bundle
+public/static
+package-lock.json
+yarn.lock
+pnpm.lock
+.husky
+.idea
+.vscode
+.DS_Store
