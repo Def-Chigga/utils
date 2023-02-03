@@ -30,14 +30,14 @@ export const cloneDeep = function (value: any, hash = new WeakMap()) {
 
   // 如果循环引用了就用 weakMap 来解决
   if (hash.has(value)) return hash.get(value)
-  // 获取对象的所有属性与特性
+  // 获取对象的所有属性描述
   const allDesc = Object.getOwnPropertyDescriptors(value)
-  // 遍历传入参数所有键的特性
+  // 继承对象的原型与属性描述
   const cloneObj = Object.create(Object.getPrototypeOf(value), allDesc)
-  // 继承原型链
+  // 设置对象到 hash 表
   hash.set(value, cloneObj)
   // 递归循环拷贝
-  for (const key of Reflect.ownKeys(value)) {
+  for (const key of Reflect.ownKeys(value)) { // 遍历所有对象的属性（包括原型上的与不可枚举的、Symbol等等）
     cloneObj[key] =
       isReference(value[key]) && !isFunction(value[key]) ? cloneDeep(value[key], hash) : value[key]
   }

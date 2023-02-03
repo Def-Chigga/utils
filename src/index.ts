@@ -15,4 +15,12 @@ export * from './Lang'
 // import './__tests__/Lang/cloneDeep.test'
 // import './__tests__/Lang/isFalsy.test'
 // import './__tests__/Lang/isTruthy.test'
-import './__tests__/Lang/eq.test'
+// import './__tests__/Lang/eq.test'
+
+// Hand
+// import './Hand/myNew'
+// import './Hand/myCall'
+// import './Hand/myApply'
+// import './Hand/myBind'
+// import './Hand/myFlat'
+// import './Hand/myAssign'

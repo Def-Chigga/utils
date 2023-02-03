@@ -38,7 +38,7 @@ export function getType<T>(value: T): string {
    isArray([]) // true
  */
 function type(str: string) {
-  return function <T>(value: T) {
+  return function <T>(value: T): boolean {
     return getType(value) === str
   }
 }
