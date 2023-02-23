@@ -24,3 +24,5 @@ export * from './Lang'
 // import './Hand/myBind'
 // import './Hand/myFlat'
 // import './Hand/myAssign'
+
+// Polyfill

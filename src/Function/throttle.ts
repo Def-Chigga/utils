@@ -6,13 +6,13 @@
  */
 export function throttle(cb: Function, delay: 300) {
   // 定时器
-  let timer: NodeJS.Timeout | null = null
+  let timerId: NodeJS.Timeout | null = null
   return function (...args: any[]) {
-    if (timer) return
-    timer = setTimeout(() => {
+    if (timerId) return
+    timerId = setTimeout(() => {
       // @ts-ignore
       cb.apply(this, args)
-      timer = null
+      timerId = null
     }, delay)
   }
 }

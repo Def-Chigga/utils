@@ -5,13 +5,13 @@
  * @return cb() 函数执行
  */
 export function debounce(cb: Function, delay: 300) {
-  let timer: NodeJS.Timeout | null = null
+  let timerId: NodeJS.Timeout | null = null
   return function (...args: any[]) {
-    if (timer) {
-      clearTimeout(timer)
-      timer = null
+    if (timerId) {
+      clearTimeout(timerId)
+      timerId = null
     }
-    timer = setTimeout(() => {
+    timerId = setTimeout(() => {
       // @ts-ignore
       cb.apply(this, args)
     }, delay)
