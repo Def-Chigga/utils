@@ -1,0 +1,6 @@
+export { chunk } from './chunk'
+export { compact } from './compact'
+export { first } from './first'
+export { last } from './last'
+export { initial } from './initial'
+export { intersection } from './intersection'

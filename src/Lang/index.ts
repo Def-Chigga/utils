@@ -1,0 +1,6 @@
+export * from './type'
+export { clone } from './clone'
+export { cloneDeep } from './cloneDeep'
+export { isFalsy } from './isFalsy'
+export { isTruthy } from './isTruthy'
+export { eq } from './eq'
