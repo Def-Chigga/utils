@@ -1,0 +1,38 @@
+# 构建名称
+name: Publish to npm
+
+# 触发条件
+on:
+  push:
+    tags:
+      - 'v*' # 匹配 v 开头的 tag，如 v1.0.0
+
+# 任务
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write # 关键：启用 OIDC
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm install
+
+      # parcel 构建产物 dist/ 未提交，发布前必须先生成
+      - name: Build
+        run: npm run build
+
+      - name: Publish to npm
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
